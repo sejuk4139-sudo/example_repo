@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream Link</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body {
+  background:#10131c;
+  color:white;
+  font-family:Arial,sans-serif;
+  padding:22px;
+}
+.container {
+  max-width:450px;
+  margin:40px auto;
+}
+h2 {color:#8d82ff}
+p {color:#aaa}
+input {
+  box-sizing:border-box;
+  width:100%;
+  padding:15px;
+  border-radius:10px;
+  border:1px solid #444;
+  background:#202638;
+  color:white;
+  margin:12px 0;
+}
+button {
+  width:100%;
+  padding:15px;
+  margin-top:12px;
+  border:0;
+  border-radius:10px;
+  background:#7565ed;
+  color:white;
+  font-size:16px;
+}
+#status {margin-top:18px;color:#aaa}
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Dream Link</h2>
+  <p>Stream Link Manager</p>
+
+  <input id="url" type="url"
+  placeholder="Tempel URL streaming di sini">
+
+  <button onclick="copyLink()">Salin Link</button>
+  <button onclick="shareLink()">Kirim Link</button>
+
+  <p id="status">Siap digunakan</p>
+</div>
+
+<script>
+const tg = window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+function copyLink() {
+  const url = document.getElementById("url").value.trim();
+  if (!url) {
+    status.textContent = "Masukkan URL terlebih dahulu";
+    return;
+  }
+  navigator.clipboard.writeText(url)
+    .then(() => status.textContent = "Link berhasil disalin")
+    .catch(() => status.textContent = "Gagal menyalin link");
+}
+
+function shareLink() {
+  const url = document.getElementById("url").value.trim();
+  if (!url) {
+    status.textContent = "Masukkan URL terlebih dahulu";
+    return;
+  }
+  tg.switchInlineQuery(url, ["users","groups","bots"]);
+}
+</script>
+</body>
+</html>
